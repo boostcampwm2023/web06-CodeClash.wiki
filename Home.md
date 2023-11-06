@@ -1,1 +1,9 @@
-Welcome to the web06-notcollaboration wiki!
+# Web06 - NotCollaboration
+## 개요
+협업이 강조되는 프로그래밍 업계에서 최초로 경쟁을 부추기는 게임을 위해 만들어진 서비스 입니다.
+
+- 코딩 테스트 형식으로 코드를 작성
+- 상대와의 매칭을 통해 대결 
+- 아이템을 통한 방해로 승리로 다가간다
+
+
