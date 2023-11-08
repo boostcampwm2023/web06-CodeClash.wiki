@@ -1,12 +1,12 @@
 ## Home
-- [프로젝트 소개](https://github.com/boostcampwm2023/web06-notcollaboration)
+- [프로젝트 소개](https://github.com/boostcampwm2023/web06-CodeClash)
 - [노션 페이지](https://curved-postbox-d22.notion.site/48bc6ad440b442c2b09d854b60405f3e?v=5451f589e9c44c419dc1228a1b04d1cb&pvs=4)
-- [그라운드 룰](https://github.com/boostcampwm2023/web06-notcollaboration/wiki/%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
-- [브랜치 전략](https://github.com/boostcampwm2023/web06-notcollaboration/wiki/%EA%B8%B0%ED%9A%8D)
+- [그라운드 룰](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
+- [브랜치 전략](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%EA%B8%B0%ED%9A%8D)
 
 ## 기획 및 설계
-- [기획](https://github.com/boostcampwm2023/web06-notcollaboration/wiki/%EA%B8%B0%ED%9A%8D)
-- [설계](https://github.com/boostcampwm2023/web06-notcollaboration/wiki/%EC%84%A4%EA%B3%84)
+- [기획](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%EA%B8%B0%ED%9A%8D)
+- [설계](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%EC%84%A4%EA%B3%84)
 - [Figma](https://www.figma.com/file/5W6YOkxbsgvREHc4jdDH4Y/%EB%B0%B0%ED%8B%80%EC%BD%94%EB%94%A9-%EB%8F%84%EC%95%88?type=design&node-id=0%3A1&mode=design&t=RHjViTaPUVj4Ahyx-1)
 - [아키텍쳐](https://app.cloudcraft.co/blueprint/ae8ba970-a87a-4c2e-9ae9-220d9e436636)
 
