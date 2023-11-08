@@ -7,7 +7,7 @@
 ## 기획 및 설계
 - [기획](https://github.com/boostcampwm2023/web06-notcollaboration/wiki/%EA%B8%B0%ED%9A%8D)
 - [설계](https://github.com/boostcampwm2023/web06-notcollaboration/wiki/%EC%84%A4%EA%B3%84)
-- [Figma](https://www.figma.com/file/5W6YOkxbsgvREHc4jdDH4Y/%EB%B0%B0%ED%8B%80%EC%BD%94%EB%94%A9-%EB%8F%84%EC%95%88?type=design&node-id=0%3A1&mode=design&t=WbAQqH4p4xtfvq1u-1)
+- [Figma](https://www.figma.com/file/5W6YOkxbsgvREHc4jdDH4Y/%EB%B0%B0%ED%8B%80%EC%BD%94%EB%94%A9-%EB%8F%84%EC%95%88?type=design&node-id=0%3A1&mode=design&t=RHjViTaPUVj4Ahyx-1)
 - [아키텍쳐](https://app.cloudcraft.co/blueprint/ae8ba970-a87a-4c2e-9ae9-220d9e436636)
 
 ## 애자일
