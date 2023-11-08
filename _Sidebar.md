@@ -1,5 +1,6 @@
 ## Home
 - [프로젝트 소개](https://github.com/boostcampwm2023/web06-notcollaboration)
+- [그라운드 룰](https://github.com/boostcampwm2023/web06-notcollaboration/wiki/%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
 
 ## 기획 및 설계
 - [Figma](https://www.figma.com/file/5W6YOkxbsgvREHc4jdDH4Y/%EB%B0%B0%ED%8B%80%EC%BD%94%EB%94%A9-%EB%8F%84%EC%95%88?type=design&node-id=0%3A1&mode=design&t=WbAQqH4p4xtfvq1u-1)
