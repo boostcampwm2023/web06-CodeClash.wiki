@@ -1,4 +1,5 @@
 # Web06 - Code Clash
+![image](https://github.com/boostcampwm2023/web06-notcollaboration/assets/43944581/e93ac85e-cccc-4058-882c-81dc08f7daf6)
 
 > 협력이 아닌 경쟁을 통해 성장한다!
 
