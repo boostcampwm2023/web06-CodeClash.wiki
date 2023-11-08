@@ -1,5 +1,6 @@
 ## Home
 - [프로젝트 소개](https://github.com/boostcampwm2023/web06-notcollaboration)
+- [노션 페이지](https://curved-postbox-d22.notion.site/48bc6ad440b442c2b09d854b60405f3e?v=5451f589e9c44c419dc1228a1b04d1cb&pvs=4)
 - [그라운드 룰](https://github.com/boostcampwm2023/web06-notcollaboration/wiki/%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
 - [브랜치 전략](https://github.com/boostcampwm2023/web06-notcollaboration/wiki/%EA%B8%B0%ED%9A%8D)
 
