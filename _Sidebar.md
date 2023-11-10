@@ -14,5 +14,5 @@
 - [백로그](https://curved-postbox-d22.notion.site/331492e6e8dc445193ac75204f1a8193?v=27b764f2ef9c401cbd71d7c91a192b83&pvs=4)
 - [데일리 스크럼](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC)
 - [멘토링 일지](https://curved-postbox-d22.notion.site/2708a50aca754863aa57e0122c7e1387?v=9e2936e21e49431d9fb751dd536d46fb&pvs=4)
-- [팀회고](https://curved-postbox-d22.notion.site/201881347edf4cbab5f2801f42b09fa6?v=da6519ed55e54304ba40138b1951c35f&pvs=4)
+- [팀회고](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%ED%8C%80%ED%9A%8C%EA%B3%A0)
 <br>
