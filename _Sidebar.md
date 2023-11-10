@@ -15,6 +15,5 @@
 - [데일리 스크럼](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC)
 - [멘토링 일지](https://curved-postbox-d22.notion.site/2708a50aca754863aa57e0122c7e1387?v=9e2936e21e49431d9fb751dd536d46fb&pvs=4)
 - [팀회고](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%ED%8C%80%ED%9A%8C%EA%B3%A0)
-### 개인회고
-- [1주차](https://github.com/boostcampwm2023/web06-CodeClash/wiki/1%EC%A3%BC%EC%B0%A8-%EA%B0%9C%EC%9D%B8%ED%9A%8C%EA%B3%A0)
+- [개인회고](https://github.com/boostcampwm2023/web06-CodeClash/wiki/1%EC%A3%BC%EC%B0%A8-%EA%B0%9C%EC%9D%B8%ED%9A%8C%EA%B3%A0)
 <br>
