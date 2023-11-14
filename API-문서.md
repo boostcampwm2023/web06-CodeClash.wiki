@@ -5,6 +5,6 @@
 게임 다시하기 |   |   |   |  
 게임 나가기 | v2/lobby | GET |   |
 -- | -- | -- | -- | --
-로그인 | v2/users/login |   |   |  
-로그아웃 | v2/users/logout |   |   |  
+로그인 | v2/auth/login |   |   |  
+로그아웃 | v2/auth/logout |   |   |  
 
