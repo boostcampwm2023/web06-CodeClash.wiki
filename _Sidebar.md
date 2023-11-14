@@ -9,7 +9,7 @@
 - [설계](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%EC%84%A4%EA%B3%84)
 - [Figma](https://www.figma.com/file/5W6YOkxbsgvREHc4jdDH4Y/%EB%B0%B0%ED%8B%80%EC%BD%94%EB%94%A9-%EB%8F%84%EC%95%88?type=design&node-id=0%3A1&mode=design&t=RHjViTaPUVj4Ahyx-1)
 - [아키텍쳐](https://app.cloudcraft.co/blueprint/ae8ba970-a87a-4c2e-9ae9-220d9e436636)
-- [API 문서]()
+- [API 문서](https://github.com/boostcampwm2023/web06-CodeClash/wiki/API-%EB%AC%B8%EC%84%9C)
 
 ## 애자일
 - [백로그](https://curved-postbox-d22.notion.site/331492e6e8dc445193ac75204f1a8193?v=27b764f2ef9c401cbd71d7c91a192b83&pvs=4)
