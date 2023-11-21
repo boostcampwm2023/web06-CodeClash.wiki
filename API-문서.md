@@ -71,8 +71,8 @@ These are the main Socket.IO events in the provided code, and each event has a c
   {
       status: 'success',
       message: '로비에 접속했습니다.',
-      userList: [],  // 로비에 접속한 사용자 목록
-      gameRoomList: [],  // 현재 생성된 게임 방 목록
+      userList: [],  // 로비에 접속한 사용자 목록 :: userName의 배열
+      gameRoomList: [],  // 현재 생성된 게임 방 목록 { roomId, roomName, capacity, userCount }의 배열
   }
   ```
 
@@ -154,7 +154,7 @@ These are the main Socket.IO events in the provided code, and each event has a c
   {
       status: 'success',
       message: '방에 입장했습니다.',
-      userList: [],  // 방에 현재 접속한 사용자 목록
+      userList: [],  // 방에 현재 접속한 사용자 목록 :: userName의 배열
   }
   ```
 
@@ -176,8 +176,8 @@ These are the main Socket.IO events in the provided code, and each event has a c
   {
       status: 'success',
       message: '방에서 나왔습니다.',
-      userList: [],  // 로비에 현재 접속한 사용자 목록
-      gameRoomList: [],  // 현재 생성된 게임 방 목록
+      userList: [],  // 로비에 접속한 사용자 목록 :: userName의 배열
+      gameRoomList: [],  // 현재 생성된 게임 방 목록 { roomId, roomName, capacity, userCount }의 배열
   }
   ```
 
