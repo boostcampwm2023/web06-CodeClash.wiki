@@ -18,6 +18,7 @@
 | exit_room | 방 퇴장 요청 | `roomId`: 방 ID |
 | exit_lobby | 로비 퇴장 요청 | `null` |
 | chat | 채팅 입력 | `roomId`: 방 ID<br>`message`: 채팅 내용 |
+| dm | 다이렉트 메시지 요청 | `userName`: 유저 닉네임<br>`message`: 채팅 내용 |
 
 
 <h1>서버 송신 이벤트(to client)</h1>
