@@ -26,7 +26,7 @@
 
 | event | 상황 | 보내는 데이터 |
 | --- | --- | --- |
-| connection | 로비에 연결 | `userName`: 유저 닉네임<br>`message`: 연결 성공 알림<br>`userList`: 로비의 유저 리스트<br>`gameRoomList`: 방 리스트 |
+| connection | 로비에 연결 | `userName: string` => 유저 닉네임<br>`message: string` => 연결 성공 알림<br>`userList: string[]`: 로비의 유저 리스트<br>`gameRoomList`: 방 리스트 |
 | user_enter_lobby | 로비에 있는 유저에게 새로운 유저 정보 송신 | `userName`: 유저 닉네임<br>`message`: 새 유저 로비 접속 알림 |
 | create_room | 방을 생성한 유저에게 성공 여부와 방 정보 제공 | `status`: 성공 여부<br>`message`: 생성 성공 알림<br>`roomId`: 방 ID<br>`roomName`: 방 이름<br>`capacity`: 방 최대 인원수 |
 | user_create_room | 방을 생성했을 때 로비에 있는 유저의 로비 정보 갱신 | `roomId`: 방 ID<br>`roomName`: 방 이름<br>`capacity`: 방 최대 인원수<br>`userCount`: 방 현재 인원수 |
