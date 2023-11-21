@@ -19,7 +19,7 @@
 | exit_lobby | 로비 퇴장 요청 | `null` |
 | chat | 채팅 입력 | `roomId: string`<br>`message: string` |
 | dm | 다이렉트 메시지 요청 | `userName: string`<br>`message: string` |
-| ready | 플레이어 준비 완료 알림 | `roomId: string` |
+| ready | 플레이어 준비 상태 요청 | `roomId: string` |
 
 
 <h1>서버 송신 이벤트(to client)</h1>
@@ -33,8 +33,11 @@
 | enter_room | 방 입장 요청에 대한 성공 여부, 성공했을 시 유저 정보 제공 | `status: 'success' \| 'fail`<br>`message: string`<br>`userList` |
 | user_enter_room | 방에 있는 유저들에게 입장한 유저 정보 제공 | `userName: string`<br>`message: string` |
 | user_exit_room | 방에 있는 유저들에게 퇴장한 유저 정보 제공 | `userName: string`<br>`message: string` |
-| lobby_exit | 로비에 있는 유저들에게 로그아웃한 유저 정보 제공 | `userName: string`<br>`message: string` |
 | chat | 채팅 전송 | `userName: string`<br>`message: string` |
+| dm | dm 전송 성공, 실패 알림 | `status: 'success' \| 'fail'<br>`message: string` |
+| user_dm | 대상 유저에게 dm 전송 | 'userName: string`<br>`message: string` |
+| ready | 준비 완료 상태 전송 | `userName: string`<br>`ready: string` |
+| start | 게임 시작 알림 | `status: 'start'`<br>`message: string` |
 
 <h1> 데이터 상세
 
