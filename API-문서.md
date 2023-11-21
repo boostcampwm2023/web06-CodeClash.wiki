@@ -26,15 +26,28 @@
 
 | event | 상황 | 보내는 데이터 |
 | --- | --- | --- |
-| connection | 로비에 연결 | `userName: string` => 유저 닉네임<br>`message: string` => 연결 성공 알림<br>`userList: string[]`: 로비의 유저 리스트<br>`gameRoomList`: 방 리스트 |
-| user_enter_lobby | 로비에 있는 유저에게 새로운 유저 정보 송신 | `userName`: 유저 닉네임<br>`message`: 새 유저 로비 접속 알림 |
-| create_room | 방을 생성한 유저에게 성공 여부와 방 정보 제공 | `status`: 성공 여부<br>`message`: 생성 성공 알림<br>`roomId`: 방 ID<br>`roomName`: 방 이름<br>`capacity`: 방 최대 인원수 |
-| user_create_room | 방을 생성했을 때 로비에 있는 유저의 로비 정보 갱신 | `roomId`: 방 ID<br>`roomName`: 방 이름<br>`capacity`: 방 최대 인원수<br>`userCount`: 방 현재 인원수 |
-| enter_room | 방 입장 요청에 대한 성공 여부, 성공했을 시 유저 정보 제공 | `status`: 성공 여부<br>`message`: 입장 성공, 실패 알림<br>`userList`: 방의 유저 리스트 |
-| user_enter_room | 방에 있는 유저들에게 입장한 유저 정보 제공 | `userName`: 접속한 유저 닉네임<br>`message`: 접속한 유저 알림 |
-| user_exit_room | 방에 있는 유저들에게 퇴장한 유저 정보 제공 | `userName`: 퇴장한 유저 닉네임<br>`message`: 퇴장한 유저 알림 |
-| lobby_exit | 로비에 있는 유저들에게 로그아웃한 유저 정보 제공 | `userName`: 로그아웃한 유저 닉네임<br>`message`: 로그아웃한 유저 알림 |
-| chat | 채팅 전송 | `userName`: 채팅 작성한 유저 닉네임<br>`message`: 채팅 내용 |
+| connection | 로비에 연결 | `userName: STRING`<br>`message: string`<br>`userList: string[]`<br>`gameRoomList: Object[]`<br> |
+| user_enter_lobby | 로비에 있는 유저에게 새로운 유저 정보 송신 | `userName: string`<br>`message: string` |
+| create_room | 방을 생성한 유저에게 성공 여부와 방 정보 제공 | `status: 'success' \| 'fail'`<br>`message: string`<br>`roomId: string`<br>`roomName: string`<br>`capacity: number` |
+| user_create_room | 방을 생성했을 때 로비에 있는 유저의 로비 정보 갱신 | `roomId: string`<br>`roomName: string`<br>`capacity: number`<br>`userCount: number` |
+| enter_room | 방 입장 요청에 대한 성공 여부, 성공했을 시 유저 정보 제공 | `status: 'success' \| 'fail`<br>`message: string`<br>`userList` |
+| user_enter_room | 방에 있는 유저들에게 입장한 유저 정보 제공 | `userName: string`<br>`message: string` |
+| user_exit_room | 방에 있는 유저들에게 퇴장한 유저 정보 제공 | `userName: string`<br>`message: string` |
+| lobby_exit | 로비에 있는 유저들에게 로그아웃한 유저 정보 제공 | `userName: string`<br>`message: string` |
+| chat | 채팅 전송 | `userName: string`<br>`message: string` |
+
+<h1> 데이터 상세
+
+| 데이터 | 타입 | 설명 | etc |
+| --- | --- | --- | --- |
+| userName | string | 유저 닉네임 | |
+| message | string | 요청에 대한 알림 | |
+| userList | string[] | 유저 이름 리스트 | |
+| gameRoomList | Object[] | 방 정보 리스트 | `room = { roomId: string, roomName: string, userCount: number }` |
+| roomId | string | 방 ID | |
+| roomName | string | 방 이름 | |
+| status | 'success' \| 'fail' | 성공 실패 여부 | |
+
 
 
 ## Socket.IO API 문서
