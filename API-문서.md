@@ -34,23 +34,6 @@
 | chat | 채팅 전송 | `userName`: 채팅 작성한 유저 닉네임<br>`message`: 채팅 내용 |
 
 
-
-Certainly! Here's a tabular representation of the Socket.IO API events along with their descriptions and example data:
-
-| Event Name          | Description                                   | Example Data                                                                                                     |
-|---------------------|-----------------------------------------------|------------------------------------------------------------------------------------------------------------------|
-| connection          | 서버 WebSocket 연결                          | `{ status: 'success', message: '로비에 접속했습니다.', userList: [], gameRoomList: [] }`                           |
-| user_enter_lobby     | 사용자 로비 입장                              | `{ userName: '사용자 이름', message: '사용자가 로비에 입장했습니다.' }`                                              |
-| user_exit_lobby      | 사용자 로비 퇴장                              | `{ userName: '사용자 이름', message: '사용자가 로비에서 퇴장했습니다.' }`                                            |
-| create_room          | 방 생성                                       | `{ status: 'success', message: '방이 생성되었습니다.', ... 기타 방 정보 }`                                           |
-| enter_room           | 방 입장                                       | `{ status: 'success', message: '방에 입장했습니다.', userList: [] }`                                                |
-| exit_room            | 방 퇴장                                       | `{ status: 'success', message: '방에서 나왔습니다.', userList: [], gameRoomList: [] }`                              |
-| chat                | 방 채팅                                        | `{ userName: '사용자 이름', message: '전송된 채팅 메시지' }`                                                      |
-| dm                  | 다이렉트 메시지                                | `{ userName: '상대방 사용자 이름', message: '전송된 다이렉트 메시지' }`                                          |
-| ready               | 사용자 레디 상태 변경                         | `{ userName: '사용자 이름', ready: true }`                                                                        |
-
-These are the main Socket.IO events in the provided code, and each event has a corresponding description and example data structure. You can use this table as a reference for creating the documentation in the desired format.
-
 ## Socket.IO API 문서
 
 ### 연결 관련 이벤트
