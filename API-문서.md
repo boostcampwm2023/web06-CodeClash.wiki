@@ -47,7 +47,8 @@
 | roomId | string | 방 ID | |
 | roomName | string | 방 이름 | |
 | status | 'success' \| 'fail' | 성공 실패 여부 | |
-
+| userCount | number | 방 현재 인원 | |
+| capacity | number | 방 최대 인원 | |
 
 
 ## Socket.IO API 문서
