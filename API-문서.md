@@ -13,12 +13,13 @@
 
 | event | 상황 | 필요한 데이터 |
 | --- | --- | --- |
-| create_room | 방 생성 요청 | `capacity`: 방 최대 인원수<br>`roomName`: 방 이름 |
-| enter_room | 방 입장 요청 | `roomId`: 방 ID |
-| exit_room | 방 퇴장 요청 | `roomId`: 방 ID |
+| create_room | 방 생성 요청 | `capacity: number` => 방 최대 인원수<br>`roomName: string` => 방 이름 |
+| enter_room | 방 입장 요청 | `roomId: number` => 방 ID |
+| exit_room | 방 퇴장 요청 | `roomId: number` => 방 ID |
 | exit_lobby | 로비 퇴장 요청 | `null` |
-| chat | 채팅 입력 | `roomId`: 방 ID<br>`message`: 채팅 내용 |
-| dm | 다이렉트 메시지 요청 | `userName`: 유저 닉네임<br>`message`: 채팅 내용 |
+| chat | 채팅 입력 | `roomId: string` => 방 ID<br>`message: string` => 채팅 내용 |
+| dm | 다이렉트 메시지 요청 | `userName: string` => 유저 닉네임<br>`message: string` => 채팅 내용 |
+| ready | 플레이어 준비 완료 알림 | `roomId: string` => 방 ID |
 
 
 <h1>서버 송신 이벤트(to client)</h1>
