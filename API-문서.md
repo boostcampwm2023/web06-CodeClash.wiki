@@ -20,6 +20,7 @@
 | chat | 채팅 입력 | `roomId: string`<br>`message: string` |
 | dm | 다이렉트 메시지 요청 | `userName: string`<br>`message: string` |
 | ready | 플레이어 준비 상태 요청 | `roomId: string` |
+| kick | 플레이어 강퇴 요청 | `userName: string`<br>`roomId: string` |
 
 
 <h1>서버 송신 이벤트(to client)</h1>
@@ -38,6 +39,7 @@
 | user_dm | 대상 유저에게 dm 전송 | `userName: string`<br>`message: string` |
 | ready | 준비 완료 상태 전송 | `userName: string`<br>`ready: string` |
 | start | 게임 시작 알림 | `status: 'start'`<br>`message: string` |
+| kick | 강퇴 완료 알림 | `status: string`<br>`message: string` |
 
 <h1> 데이터 상세
 
