@@ -39,8 +39,7 @@
 | user_chat | 채팅 전송 | `userName: string`<br>`message: string` |
 | dm | dm 전송 성공, 실패 알림 | `status: 'success' \| 'fail'`<br>`message: string` |
 | user_dm | 대상 유저에게 dm 전송 | `userName: string`<br>`message: string` |
-| ready | ready 성공, 실패 알림 | `status: 'success' \| 'fail'`<br>`message: string` |
-| user_ready | 준비 완료 상태 전송 | `userName: string`<br>`ready: string` |
+| ready | 준비 완료 상태 전송 | `userName: string`<br>`ready: string` |
 | start | 게임 시작 알림 | `message: string` |
 | kick | 강퇴 상태 알림 | `status: 'success' \| 'fail'`<br>`message: string` |
 
