@@ -13,6 +13,7 @@
 
 | event | 상황 | 필요한 데이터 |
 | --- | --- | --- |
+| connection | 초기 로비 연결 요청 |  |
 | create_room | 방 생성 요청 | `capacity: number`<br>`roomName: string` |
 | enter_room | 방 입장 요청 | `roomId: number` |
 | exit_room | 방 퇴장 요청 | `roomId: number` |
@@ -27,7 +28,7 @@
 
 | event | 상황 | 보내는 데이터 |
 | --- | --- | --- |
-| connection | 로비에 연결 | `userName: string`<br>`message: string`<br>`userList: string[]`<br>`gameRoomList: Object[]`<br> |
+| connection | 로비에 연결 | `status: string`<br>`message: string`<br>`userList: string[]`<br>`gameRoomList: Object[]`<br> |
 | user_enter_lobby | 로비에 있는 유저에게 새로운 유저 정보 송신 | `userName: string`<br>`message: string` |
 | create_room | 방을 생성한 유저에게 성공 여부와 방 정보 제공 | `status: 'success' \| 'fail'`<br>`message: string`<br>`roomId: string`<br>`roomName: string`<br>`capacity: number` |
 | user_create_room | 방을 생성했을 때 로비에 있는 유저의 로비 정보 갱신 | `roomId: string`<br>`roomName: string`<br>`capacity: number`<br>`userCount: number` |
