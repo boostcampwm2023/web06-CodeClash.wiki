@@ -1,0 +1,413 @@
+# Nov 13, 2023
+
+프레임워크를 nest를 사용해야 하나, express를 사용해야 하나 고민했다. 채점 서버는 API 서버와 달리, 엔드포인트를 2가지 정도밖에 사용하지 않기 때문에 구성이 간단하고 셋업이 빠른 express를 사용하기로 했다. 
+
+코드를 받아서, 그것을 실행시킨 후 그 결과를 다시 API 서버로 보내줘야 하기 때문에 코드를 어떠한 방법으로 실행시켜야할까에 대한 고민을 했다. 선택지는 약 2가지로 생각이 났다.
+
+1. Worker Thread를 사용하여, 실행 결과를 메인 스레드로 전달하기
+
+2. Child Process를 사용하여, stdout, stderr을 부모 프로세스로 pipe를 생성하여 결과 받기.
+
+두 가지 방법 중 무엇이 더 나을까? 이것에 대해 판단하려면 일단 스레드와 프로세스간 차이에 대해 이해해야 한다.
+운영체제 수업을 들어서 둘 간 차이에 대해서 인지하고 있지만, 이번 기회에 다시 한번 학습하기로 했다.
+
+## 프로세스와 스레드 차이
+
+### 프로세스란?
+
+프로세스는 컴퓨터에서 실행되고 있는 프로그램이다. 메모리에 올라와서 실행되고 있는 프로그램 인스턴스이다. 운영체제로부터 시스템 자원을 할당 받아서 실행되고 있는 프로그램이다.
+
+![image](https://github.com/boostcampwm2023/web06-CodeClash/assets/77053595/6a4df758-47fa-4258-b337-1d77c489c876)
+
+위와 같이 프로세스는 독립적인 환경에서 실행되기 때문에 각각의 프로세스는 다른 프로세스의 변수나 자료구조에 접근할 수 없다. 한 프로세스가 다른 프로세스의 자원에 접근하려면 IPC를 사용해야 한다. ex) 파이프, 파일, 소켓 등
+
+### 스레드란?
+
+스레드는 프로세스 내에서 실행되는 흐름 단위이다. 프로세스가 할당받은 자원을 이용하여 개발자가 정의한 로직을 수행하는 역할을 한다. 일꾼이라고 보면 될 것이다.
+
+![image](https://github.com/boostcampwm2023/web06-CodeClash/assets/77053595/2e73d70d-ea03-48c0-807f-5bb0f5b2218f)
+
+위와 같이, 스레드는 stack 영역만 따로 할당받고 Code, Data, Heap 영역은 서로 공유한다. 하나의 프로세스 내에서 동작하는 여러 실행 흐름이므로, 프로세스 내의 자원을 서로 공유하며 실행된다. 스레드간 통신은 공유하는 자원을 통해 쉽게 가능하다. 하지만 공유하는 자원에 동시에 접근할 경우 임계영역 문제가 발생하기 때문에 주의가 필요하다.
+
+## 멀티 프로세스와 멀티 스레드의 차이
+
+### 멀티 프로세스
+
+멀티 프로세싱이란 하나의 프로그램을 여러개의 프로세스로 구성하여 각 프로세스가 하나의 작업을 처리하도록 하는 것이다. 장점으로는 자식 프로세스 중 하나가 문제가 발생하더라도 각각의 환경이 격리되어 있기 때문에 그 자식 프로세스 하나만 죽는 것으로 영향이 확산되지 않는다.
+
+하지만, 단점으로는 프로세스간 작업을 전환하는 Context Switching 과정에서의 오버헤드가 멀티 스레드 프로그램보다 훨씬 크다는 것이다. 컨텍스트 스위칭이 발생하면, 캐쉬에 있는 모든 데이터를 리셋하고 다시 다른 프로세스의 캐쉬 정보를 불러와야 한다. 이것은 비용이 많이 드는 작업이다. 또한 프로세스간 통신이 어렵기 때문에 프로그램의 복잡도를 상승시킨다.
+
+### 멀티 스레드
+
+멀티 스레딩은 하나의 프로그램을 여러 개의 스레드로 구성하고 각 스레드가 하나의 작업을 처리하도록 하는 것이다. 장점으로는 역시 시스템 자원 소모의 감소가 있다. 프로세스를 생성하여 자원을 할당받는 시스템콜이 줄어들기 때문에 효율적인 것이다. 또한 스레드간 간단한 통신 방법으로 프로그램의 복잡도와 응답시간이 단축된다.
+
+하지만, 임계영역 문제가 발생하기 때문에 주의 깊은 설계가 필요하다. 또한, 스레드 하나가 영향을 받으면 그 영향이 확산되어 프로세스까지 그 영향이 확산될 수 있다는 문제가 있다.
+
+## 우리의 선택은?
+
+컨텍스트 스위칭으로 인한 오버헤드와 자원 소모에도 불구하고, 우리는 멀티 프로세스 방식을 사용하기로 결정했다. 이유는 다음과 같다. 만약 공격자가 많은 메모리 자원을 소모하도록 하는 악의적인 코드를 실행할 경우, 우리는 그것을 강제로 종료시키는 코드를 지금 작성하지 못했다. 만약, 멀티 스레드를 사용하는 코드로 채점할 경우, 메모리 자원을 강제적으로 많이 소모하게 할 경우, 리눅스는 가장 밥을 많이 먹는 프로세스를 종료시킨다. 즉, 스레드의 영향이 프로세스까지 번지게 되는 것이다. 이러면, 컨테이너는 채점 서버로서의 역할을 더이상 하지 못할 것이다.
+
+하지만, 멀티 프로세스 방식으로 진행한다면, 악의적인 코드를 받아도 실행중인 자식 프로세스만 죽고, 여전히 메인 프로세스는 동작한다. 즉 영향이 전파가 안되고, 생성된 자식 프로세스에게만 영향이 국한된다. 이러한 보안상의 이유로 우리는 멀티 프로세스를 선택하기로 했다.
+
+## 코드 작성
+
+```js
+const express = require("express");
+const spawn = require("child_process").spawn;
+const fs = require("fs");
+
+const app = express();
+
+app.use(express.json());
+
+const attatchChildProcessEvents = (child, res, timer, startTime) => {
+  let output = "";
+  let error = "";
+
+  child.stdout.on("data", (data) => {
+    output += data.toString();
+  });
+  child.stderr.on("data", (data) => {
+    error += data.toString();
+  });
+  child.on("exit", (code, signal) => {
+    const endTime = Date.now();
+    const runTime = endTime - startTime;
+
+    clearTimeout(timer);
+    res.send({
+      runTime,
+      memory: "not implemented",
+      output,
+      error,
+    });
+  });
+};
+
+app.post("/v2/scoring", (req, res) => {
+  const { code, testcase } = req.body;
+  let userCode = code;
+  // testcase.parameters = "[1, 2]"
+  // convert "[1, 2]" to 1, 2
+  testcase.parameters = JSON.parse(testcase.parameters);
+  userCode += `\nconsole.log(solution(${testcase.parameters.join(", ")}));`;
+
+  fs.writeFileSync("userCode.js", userCode);
+
+  // delete cashe
+  delete require.cache[require.resolve("./userCode")];
+  const startTime = Date.now();
+  const child = spawn("node", ["./userCode.js"]);
+
+  const timer = setTimeout(() => {
+    child.kill();
+    res.send({
+      runTime: 2000,
+      memory: 0,
+      output: "",
+      error: "Time Limit Exceeded",
+    });
+  }, 2000);
+
+  attatchChildProcessEvents(child, res, timer, startTime);
+});
+
+app.listen(3000, () => {
+  console.log("Server is listening on port 3000");
+});
+```
+
+이렇게, 코드를 받으면 파일을 생성하여 자식 프로세스가 그것을 실행하고 결과를 받을 수 있도록 코드를 작성했다. 아직 초기 버전으로, 개선해야할 점이 두 가지 있다.
+
+1. 요청이 많을 경우 자식 프로세스를 그만큼 많이 생성한다. -> 실행 시간에 영향을 준다.
+
+2. 파일을 생성하여 실행하므로, 요청이 몰릴 경우 동기화 문제가 발생할 수 있다. -> 내가 작성한 코드와는 다른 응답으르 받는다.
+
+다음 코드 작성에는 이것을 해결하는 코드를 구성하자.
+
+# Nov 14, 2023
+
+동기화 문제를 해결하기 위해, 사용 가능성을 확인하는 API를 추가해서 작성해봤다.
+
+```js
+const express = require("express");
+const { spawn } = require("child_process");
+const fs = require("fs");
+
+const app = express();
+app.set("idle", true);
+
+app.use(express.json());
+
+const attatchChildProcessEvents = (child, res, timer, startTime, memoryLimit) => {
+  let output = "";
+  let error = "";
+  let memoryUsage = 0;
+
+  child.stdout.on("data", (data) => {
+    output += data.toString();
+  });
+  child.stderr.on("data", (data) => {
+    error += data.toString();
+  });
+  child.on("message", (data) => {
+    memoryUsage = data.rss / 1000000;
+  });
+  child.on("exit", (code, signal) => {
+    const endTime = Date.now();
+    const runTime = endTime - startTime;
+
+    if (memoryUsage > memoryLimit) {
+      error = "Memory Limit Exceeded";
+    }
+
+    if (timer.isTriggered) return;
+
+    clearTimeout(timer);
+    res.send({
+      runTime,
+      memory: memoryUsage,
+      output,
+      error,
+    });
+
+    app.set("idle", true);
+  });
+};
+app.get("/v2/avaliable", (req, res) => {
+  res.send({ avaliable: app.get("idle") });
+});
+
+app.post("/v2/scoring", (req, res) => {
+  app.set("idle", false);
+
+  const { code, testcase, timeLimit, memoryLimit } = req.body;
+  let userCode = code;
+
+  userCode += `\nconsole.log(solution(${testcase.parameters.join(", ")}));`;
+  userCode += `\nprocess.send(process.memoryUsage());`;
+
+  fs.writeFileSync("userCode.js", userCode);
+
+  // delete cashe
+  delete require.cache[require.resolve("./userCode")];
+  const startTime = Date.now();
+  const child = spawn("node", ["./userCode.js"], {
+    stdio: ["pipe", "pipe", "pipe", "ipc"],
+  });
+
+  const timer = setTimeout(() => {
+    child.kill();
+
+    timer.isTriggered = true;
+    res.send({
+      runTime: timeLimit,
+      memory: 0,
+      output: "",
+      error: "Time Limit Exceeded",
+    });
+
+    app.set("idle", true);
+  }, timeLimit);
+
+  attatchChildProcessEvents(child, res, timer, startTime, memoryLimit);
+});
+
+app.listen(3000, () => {
+  console.log("Server is listening on port 3000");
+});
+```
+
+이렇게하면 동기화 문제를 해결할 수 있지 않을까 생각해봤지만, 문제를 근본적으로 해결해주진 못한다. 확인하는 요청에도 시간이 어느정도 소요되기 때문에 상태를 바꾸는 사이 요청이 들어오면 역시나 동시에 2개의 채점을 실행해야 하는 문제가 발생한다. 따라서 1번과 2번에 대한 문제는 여전히 남아있다. 자식 프로세스는 무조건 파일을 생성한 다음, 프로그램을 실행시켜야 하는가? 파일을 쓰지 않고도 실행하는 방법이 있을까? 그렇다면 동기화 문제가 자연스럽게 해결될 것이다.
+
+# Nov 16, 2023
+
+```js
+const express = require("express");
+const { spawn } = require("child_process");
+const fs = require("fs");
+
+const app = express();
+
+var isRunning = false;
+
+app.use(express.json());
+
+const attatchChildProcessEvents = (child, res, timer, startTime, memoryLimit) => {
+  let output = "";
+  let error = "";
+  let memoryUsage = 0;
+
+  child.stdout.on("data", (data) => {
+    output += data.toString();
+  });
+  child.stderr.on("data", (data) => {
+    error += data.toString();
+  });
+  child.on("message", (data) => {
+    memoryUsage = data.rss / 1000000;
+  });
+  child.on("exit", (code, signal) => {
+    const endTime = Date.now();
+    const runTime = endTime - startTime;
+
+    if (memoryUsage > memoryLimit) {
+      error = "Memory Limit Exceeded";
+    }
+
+    if (!timer.isTriggered) {
+      clearTimeout(timer);
+      res.send({
+        runTime,
+        memory: memoryUsage,
+        output,
+        error,
+      });
+
+      isRunning = false;
+    }
+  });
+};
+
+app.post("/v2/scoring", (req, res) => {
+  if (isRunning) {
+    res.status(503).send({ error: "Server is busy" });
+    return;
+  }
+  isRunning = true;
+
+  const { code, testcase, timeLimit, memoryLimit } = req.body;
+  let userCode = code;
+
+  userCode += `\nconsole.log(solution(${testcase.parameters.join(", ")}));`;
+  userCode += `\nprocess.send(process.memoryUsage());`;
+
+  fs.writeFileSync("userCode.js", userCode);
+
+  // delete cashe
+  delete require.cache[require.resolve("./userCode")];
+  const startTime = Date.now();
+  const child = spawn("node", ["./userCode.js"], {
+    stdio: ["pipe", "pipe", "pipe", "ipc"],
+  });
+
+  const timer = setTimeout(() => {
+    child.kill();
+
+    timer.isTriggered = true;
+    res.send({
+      runTime: timeLimit,
+      memory: 0,
+      output: "",
+      error: "Time Limit Exceeded",
+    });
+
+    isRunning = false;
+  }, timeLimit);
+
+  attatchChildProcessEvents(child, res, timer, startTime, memoryLimit);
+});
+
+app.listen(3000, () => {
+  console.log("Server is listening on port 3000");
+});
+```
+
+코드를 위와 같이 전역 변수를 사용하는 방식으로 수정해주었다. 전역 변수를 사용하면 동기화 문제가 해결된다. 그리고 하나의 채점만 실행하기 때문에 1번과 2번 문제가 모두 해결된다. 하지만 새로운 문제가 발생한다. 사용자는 사용 가능한 채점 서버를 찾기 위해서 계속해서 요청을 보내야 한다는 단점이 있다. 이것은 자원 낭비로 이어지기 떄문에 다른 방법을 또 생각해봐야 했다.
+
+채점 서버 내부에서 큐같은 것이 있으면 사용자가 계속 요청을 안보내고, 채점 서버에 그것을 쌓아놓고 순차적으로 응답하게 하면 계속 사용가능 여부를 묻는 요청에 대한 리소스 낭비가 줄어들 것이다. express에서 요청을 큐로 쌓아놓을 수 있는 기능이 있나 다음 시간에 찾아봐야겠다.
+
+# Nov 17, 2023
+
+```
+const express = require("express");
+const { spawn } = require("child_process");
+const queue = require("express-queue");
+
+const app = express();
+
+app.use(express.json());
+app.use(queue({ activeLimit: 1, queuedLimit: -1 }));
+
+const attatchChildProcessEvents = (child, res, timer, startTime, memoryLimit) => {
+  let output = "";
+  let error = "";
+  let memoryUsage = 0;
+
+  child.stdout.on("data", (data) => {
+    output += data.toString();
+  });
+  child.stderr.on("data", (data) => {
+    error += data.toString();
+  });
+  child.on("message", (data) => {
+    memoryUsage = data.rss / 1000000;
+  });
+  child.on("exit", (code, signal) => {
+    const endTime = Date.now();
+    const runTime = endTime - startTime;
+
+    if (memoryUsage > memoryLimit) {
+      error = "Memory Limit Exceeded";
+    }
+
+    if (!timer.isTriggered) {
+      clearTimeout(timer);
+      res.send({
+        runTime,
+        memory: memoryUsage,
+        output,
+        error,
+      });
+    }
+  });
+};
+
+app.post("/v2/scoring", (req, res) => {
+  const { code, testcase, timeLimit, memoryLimit } = req.body;
+  let userCode = code;
+
+  userCode += `\nconsole.log(solution(${testcase.parameters.join(", ")}));`;
+  userCode += `\nprocess.send(process.memoryUsage());`;
+
+  const startTime = Date.now();
+  const child = spawn("node", ["-e", userCode], {
+    stdio: ["pipe", "pipe", "pipe", "ipc"],
+  });
+
+  const timer = setTimeout(() => {
+    child.kill();
+
+    timer.isTriggered = true;
+    res.send({
+      runTime: timeLimit,
+      memory: 0,
+      output: "",
+      error: "Time Limit Exceeded",
+    });
+  }, timeLimit);
+
+  attatchChildProcessEvents(child, res, timer, startTime, memoryLimit);
+});
+
+app.listen(3000, () => {
+  console.log("Server is listening on port 3000");
+});
+```
+
+요청을 큐로 쌓아놓는 것을 구현하려 했지만, 너무 어려웠다. 구글에 검색해봤는데, 내가 원하는 기능을 하는 패키지가 있다는 것을 확인했다. `express-queue`라는 이름의 패키지이다. 이 큐는 내가 허락한 만큼 큐로 쌓아놓고, 요청을 한번에 몇개 처리할 수 있는지 명시할 수 있다. 이것을 이용하여 요청을 큐에 쌓아놓고, 한번에 하나의 요청만 처리하게끔 설정해주었다. 결과적으로 위에서 언급한 문제를 모두 해결할 수 있었다. 까먹을까봐 그 문제들을 여기 써보자면, 
+
+1. 다중 프로세스가 생성되어 실행 시간에 영향을 준다.
+
+2. 요청이 몰릴 경우 파일이 여러개 작성되어 사용자는 자신이 제출한 코드와는 다른 응답을 받을 수 있다.
+
+3. 사용자는 채점을 하기 위해 사용가능한 서버를 찾아야 한다 그래서 요청을 계속 보내야 한다.
+
+위의 문제가 모두 해결되었다. 너무 뿌듯하다. 또 개선해야할 점이 무엇인지 생각해보자.
+
+채점서버는 CPU가 4개로 구성되어 있고, 하나의 채점 컨테이너당 하나의 CPU를 할당해주려 한다. 파일 하나를 실행하는 데에 CPU 1개가 모두 사용되지는 않을 것이므로, 최적의 프로세스 실행 갯수를 알면, 요청을 한번에 몇개까지 실행시켜줄 지 수정해줄 수 있을 것이다. 이것은 채점 성능에 굉장히 많은 영향을 미치므로, 최적의 프로세스 갯수를 알아내야 하는 것이 다음 도전 과제이다.
+
+
+
+
+
