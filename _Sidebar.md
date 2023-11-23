@@ -24,5 +24,6 @@
 - [CI/CD](https://github.com/boostcampwm2023/web06-CodeClash/wiki/CI-CD-%EB%AC%B8%EC%84%9C)
 - [Docker 선택 이유](https://github.com/boostcampwm2023/web06-CodeClash/wiki/Docker%EB%8A%94-%EB%AC%B4%EC%97%87%EC%9D%B4%EA%B3%A0-%EC%9A%B0%EB%A6%AC%EB%8A%94-%EA%B7%B8%EA%B2%83%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%95%B4%EC%95%BC%EB%A7%8C-%ED%95%98%EB%8A%94%EA%B0%80%3F)
 - [Nginx 선택 이유](https://github.com/boostcampwm2023/web06-CodeClash/wiki/Nginx%EB%8A%94-%EB%AC%B4%EC%97%87%EC%9D%B4%EA%B3%A0,-%EC%9A%B0%EB%A6%AC%EC%9D%98-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%84%B1%EC%97%90-%EC%9E%88%EC%96%B4%EC%84%9C-%EC%84%A0%ED%83%9D%EC%9D%BC%EA%B9%8C-%ED%95%84%EC%88%98%EC%9D%BC%EA%B9%8C%3F)
+- [DB 선택 이유](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EC%84%A0%ED%83%9D%EA%B3%BC-%EC%9D%B4%EC%9C%A0)
 - [API 서버 기록](https://github.com/boostcampwm2023/web06-CodeClash/wiki/API-%EC%84%9C%EB%B2%84-%EA%B8%B0%EB%A1%9D)
 - [Scoring 서버 기록](https://github.com/boostcampwm2023/web06-CodeClash/wiki/scoring-server-%EA%B8%B0%EB%A1%9D)
