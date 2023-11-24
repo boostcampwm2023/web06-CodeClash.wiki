@@ -1,14 +1,80 @@
+# API 명세서
 
-이름 | URL | METHOD | body | res
--- | -- | -- | -- | --
-코드 실행 및 채점 | problems/:id/submission?test={boolean} | POST | code, language, type | runTime, memory, output, error
-게임 다시하기 |   |   |   |  
-게임 나가기 | lobby | GET |   |
--- | -- | -- | -- | --
-회원가입 | auth/register/email | POST  | name, email, password | accessToken, refreshToken 
-로그인 | auth/login/email | POST  | 헤더 athorization: basic {email:password} <- base64 인코딩 |  accessToken, refreshToken
+## Auth
 
----
+### 이메일로 로그인
+- **엔드포인트**: `POST api/auth/login/email`
+- **설명**: 이메일을 통해 사용자를 인증합니다.
+- **요청 파라미터**:
+  - 없음
+- **요청 헤더**:
+  - `Authorization`: Basic {basicToken} (basicToken: "email:passwrd"를 base64인코딩한 문자열)
+- **요청 본문**:
+  - 없음
+- **응답**:
+  - **상태 코드**: 200 OK
+  - **본문**:
+    ```json
+    {
+      "accessToken": "당신의_액세스_토큰"
+    }
+    ```
+  - **쿠키**:
+    - `refreshToken`: (HttpOnly 쿠키)
+
+### 이메일로 회원가입
+- **엔드포인트**: `POST api/auth/register/email`
+- **설명**: 이메일을 통해 새로운 사용자를 등록합니다.
+- **요청 파라미터**:
+  - 없음
+- **요청 헤더**:
+  - 없음
+- **요청 본문**:
+  - `RegisterUserDto` ( `RegisterUserDto` 구조 참조)
+- **응답**:
+  - **상태 코드**: 200 OK
+  - **본문**:
+    ```json
+    {
+      "accessToken": "당신의_액세스_토큰"
+    }
+    ```
+  - **쿠키**:
+    - `refreshToken`: (HttpOnly 쿠키)
+
+#### 액세스 토큰 얻기
+- **엔드포인트**: `POST api/auth/token/access`
+- **설명**: 리프레시 토큰을 사용하여 새로운 액세스 토큰을 얻습니다.
+- **요청 파라미터**:
+  - 없음
+- **요청 헤더**:
+  - `Authorization`: Bearer {refreshToken} (refreshToken: 로그인/회원가입 시 쿠키에 저장 발급된 refreshToken)
+- **요청 본문**:
+  - 없음
+- **응답**:
+  - **상태 코드**: 200 OK
+  - **본문**:
+    ```json
+    {
+      "accessToken": "당신의_새로운_액세스_토큰"
+    }
+    ```
+
+### 데이터 전송 객체 (DTO)
+
+#### RegisterUserDto
+- **구조**:
+  ```json
+  {
+    "name": "chanwoo",
+    "email": "user@example.com",
+    "password": "user_password"
+  }
+  ```
+
+
+# Socket 명세서
+
 <h1>서버 수신 이벤트(from client)</h1>
 
 | event | 상황 | 필요한 데이터 |
