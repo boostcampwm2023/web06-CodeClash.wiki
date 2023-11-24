@@ -421,7 +421,7 @@ export class TestcasesController {
 
 마찬가지로, 어드민 유저만이 테스트케이스를 추가하거나, 수정하거나 삭제할 수 있게 일단 구성해두었다.
 
-## Score
+# Score
 
 ```ts
 @Controller('v2/scores')
