@@ -66,11 +66,154 @@
 - **구조**:
   ```json
   {
-    "name": "chanwoo",
-    "email": "user@example.com",
-    "password": "user_password"
+    "name": string,
+    "email": string,
+    "password": string
   }
   ```
+
+## User
+
+### 특정 사용자 정보 얻기
+- **엔드포인트**: `GET /api/users/:userName`
+- **설명**: 특정 사용자의 정보를 얻습니다.
+- **경로 변수**:
+  - `userName`: 사용자의 사용자 이름
+- **요청 파라미터**:
+  - 없음
+- **응답**:
+  - **상태 코드**:
+    - 200 OK: 성공적으로 사용자 정보를 검색한 경우
+    - 404 Not Found: 해당 사용자를 찾을 수 없는 경우
+  - **본문** (성공적인 경우):
+    ```json
+    {
+      "name": "사용자 이름",
+      "email": "사용자 이메일",
+      "submissions": "사용자 제출물 목록"
+    }
+    ```
+  - **오류 응답** (404 Not Found):
+    ```json
+    {
+      "message": "User not found"
+    }
+    ```
+
+## Problems
+
+### 모든 문제 얻기 또는 특정 문제 얻기
+- **엔드포인트**: `GET /api/problems`
+- **설명**: 모든 문제를 얻거나 특정 문제의 세부 정보를 얻습니다.
+- **요청 파라미터**:
+  - `problemId` (선택사항): 특정 문제의 ID (숫자)
+- **요청 헤더**:
+  - `Authorization`: Bearer {accessToken}
+- **응답**:
+  - **상태 코드**:
+    - 200 OK: 성공적으로 문제 정보를 검색한 경우
+    - 400 Bad Request: `problemId`가 숫자가 아닌 경우
+  - **본문** (성공적인 경우):
+    - 모든 문제를 얻는 경우:
+      ```json
+      [
+        {
+          "id": 1,
+          "created_at": "만들어진 시간",
+          "updated_at": "업데이트된 시간",
+          "time_limit": "시간 제한",
+          "memory_limit": "메모리 제한",
+          "sample_code": "샘플 코드",
+          "title": "문제 제목",
+          "description": "문제 설명"
+        },
+        // 다른 문제들
+      ]
+      ```
+    - 특정 문제를 얻는 경우:
+      ```json
+        {
+          "id": 1,
+          "created_at": "만들어진 시간",
+          "updated_at": "업데이트된 시간",
+          "time_limit": "시간 제한",
+          "memory_limit": "메모리 제한",
+          "sample_code": "샘플 코드",
+          "title": "문제 제목",
+          "description": "문제 설명",
+          "testcases": "테스트 케이스들"
+        },
+      ```
+  - **오류 응답** (400 Bad Request):
+    ```json
+    {
+      "message": "problemId must be a number"
+    }
+    ```
+
+### 새로운 문제 생성
+- **엔드포인트**: `POST /api/problems/new`
+- **설명**: 새로운 문제를 생성합니다.
+- **요청 헤더**:
+  - `Authorization`: Basic {basicToken} (이 유저의 role은 admin이어야 함)
+- **요청 본문**:
+  - `CreateProblemDto` ( `CreateProblemDto` 구조 참조)
+- **응답**:
+  - **상태 코드**: 201 Created
+  - **본문**:
+    ```json
+    {
+      "message": "Problem created successfully"
+    }
+    ```
+
+### 문제 업데이트
+- **엔드포인트**: `PATCH /api/problems/:problemId`
+- **설명**: 특정 문제를 업데이트합니다.
+- **요청 헤더**:
+  - `Authorization`: Basic {basicToken} (이 유저의 role은 admin이어야 함)
+- **경로 변수**:
+  - `problemId`: 업데이트할 문제의 ID (숫자)
+- **요청 본문**:
+  - `CreateProblemDto` ( `CreateProblemDto` 구조 참조)
+- **응답**:
+  - **상태 코드**: 200 OK
+  - **본문**:
+    ```json
+    {
+      "message": "Problem updated successfully"
+    }
+    ```
+
+#### 문제 삭제
+- **엔드포인트**: `DELETE /api/problems/:problemId`
+- **설명**: 특정 문제를 삭제합니다.
+- **요청 헤더**:
+  - `Authorization`: Basic {basicToken} (이 유저의 role은 admin이어야 함)
+- **경로 변수**:
+  - `problemId`: 삭제할 문제의 ID (숫자)
+- **응답**:
+  - **상태 코드**: 200 OK
+  - **본문**:
+    ```json
+    {
+      "message": "Problem deleted successfully"
+    }
+    ```
+
+### 데이터 전송 객체 (DTO)
+
+#### CreateProblemDto
+- **구조**:
+  ```json
+  {
+    'title',
+    'description',
+    'timeLimit',
+    'memoryLimit',
+  }
+  ```
+
 
 
 # Socket 명세서
