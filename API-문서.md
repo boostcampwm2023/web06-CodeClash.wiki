@@ -217,7 +217,7 @@
 ## 채점
 
 ### 채점 요청
-- **엔드포인트**: `POST /v2/scores/api/grade`
+- **엔드포인트**: `POST /api/scores/grade`
 - **설명**: 사용자가 제출한 소스 코드를 채점합니다.
 - **요청 헤더**:
   - `Authorization`: Bearer {accessToken}
