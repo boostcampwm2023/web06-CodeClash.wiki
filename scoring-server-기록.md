@@ -490,10 +490,32 @@ CPU 한대당 하나의 테스트케이스만 채점해야겠다. ㅋㅋ.
 
 https://github.com/moby/moby/blob/master/profiles/seccomp/default.json
 
-여기를 들어가보면, 아무것도 설정하지 않았을 때의 deafult profile이 있다. 여기서 우리가 제한해야할 것은 파일에 `write`, 실행중인 프로세스 지우는 `kill`, 디렉터리를 만드는 `mkdir`이다. `ctrl + F`로 해당 부분을 지운 다음, 해당 명령어를 도커 컨테이너 내부에서 실행해보았다. 그랬더니,
+여기를 들어가보면, 아무것도 설정하지 않았을 때의 deafult profile이 있다. 여기서 우리가 제한해야할 것은 파일에 `write`, 실행중인 프로세스 지우는 `kill`, 디렉터리를 만드는 `mkdir`이다. `ctrl + F`로 해당 부분을 지운 다음, 다음의 채점 http요청으로 해당 명령어를 도커 컨테이너 내부에서 실행해보았다.
+
+```json
+{
+    "code": "const {exec} = require('child_process'); function solution(a, b) { exec('kill -9 18', (err, stdout, stderr) => { if(err) {console.log(err); return; } console.log(stdout); }); return a + b}",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "testcase": {
+        "input": "[1, 2]",
+        "output": "3"
+    }
+}
+```
+
+보시다시피, kill 명령으로 지금 돌아가고 있는 채점 서버를 죽이는 악의적인 코드를 자식 프로세스를 생성하여 죽이게 하고있다.
+
+결과는??
 
 ```sh
-sh: can't kill pid 17. Operation not permitted.
+{
+    "runTime": 126,
+    "memory": 45.330432,
+    "status": "fail",
+    "output": "3\nError: Command failed: kill -9 18\nsh: can't kill pid 18: Operation not permitted\n\n    at ChildProcess.exithandler (node:child_process:422:12)\n    at ChildProcess.emit (node:events:517:28)\n    at maybeClose (node:internal/child_process:1098:16)\n    at Socket.<anonymous> (node:internal/child_process:450:11)\n    at Socket.emit (node:events:517:28)\n    at Pipe.<anonymous> (node:net:350:12) {\n  code: 1,\n  killed: false,\n  signal: null,\n  cmd: 'kill -9 18'\n}",
+    "error": ""
+}
 ```
 
 라고, 권한이 없다고 나온다. 굿굿! 하지만, `write`를 제거하거 해봤더니 그냥 도커 컨테이너가 생성이 안됐다. 컨테이너를 생성하기 위한 권한중에 `write`가 있는 것 같다. 따라서 이것은 제한하지 못할 것 같다. 그리고 제한해야할 기능은 무엇이 있을까... 나중에 생각하기로 했다. 나중에 공격 테스트할 때 다양한 공격들을 막을 수 있게 시스템콜을 제한하자.
