@@ -407,6 +407,80 @@ app.listen(3000, () => {
 
 채점서버는 CPU가 4개로 구성되어 있고, 하나의 채점 컨테이너당 하나의 CPU를 할당해주려 한다. 파일 하나를 실행하는 데에 CPU 1개가 모두 사용되지는 않을 것이므로, 최적의 프로세스 실행 갯수를 알면, 요청을 한번에 몇개까지 실행시켜줄 지 수정해줄 수 있을 것이다. 이것은 채점 성능에 굉장히 많은 영향을 미치므로, 최적의 프로세스 갯수를 알아내야 하는 것이 다음 도전 과제이다.
 
+# Nov 25, 11
+
+자, 해야할 것들을 정리해보자.
+
+1. 컨테이너의 리소스를 제한한다. CPU 1개, 메모리는 적당히?
+
+2. seccomp를 이용하여 시스템콜 제한하기
+
+3. 메모리 추적 기능 만들기
+
+4. 최적의 프로세스 갯수 알아내기.
+
+## 컨테이너의 리소스 제한
+
+천천히 해보도록 하자. 우선, 1번을 하자. 컨테이너의 리소스를 제한하는 것은 크게 어렵지 않다. 리소스를 제한하는 이유는, 컨테이너 하나가 많은 리소스를 차지해버릴 때, 다른 컨테이너에 영향이 가지 않게 하기 위해서 제한하는 것이다.
+
+리소스를 제한하는 방법은, `docker run`할 때 CPU, Memory, Disk IO 등을 제한할 수 있다.
+
+`docker run --memory 512m`
+`docker run --cpus="1"` `docker run --cpuset-cpus 0`
+
+바로 서버에 올리지 말고 로컬에서 충분히 테스트한 후 서버에 올리자. 실제로 이녀석이 CPU를 얼마나 사용중인지도 확인할 수 있는 것 같던데, 이것도 사용해보자.
+docker 컨테이너에서 현재 사용중인 Memory, CPU 사용량을 확인하려면 `docker stats` 명령어를 사용해주면 되는데
+
+`docker stats --format “table {{.Name}}\t{{.MemUsage}}\t{{.CPUPerc}}”`
+
+```
+NAME / MEM USAGE / LIMIT / CPU %
+
+TEST / 4.689GiB / 15.36GiB / 52.70%
+```
+이런 식으로 확인 가능하다
+
+![image](https://github.com/boostcampwm2023/web06-CodeClash/assets/77053595/b4f8d9ec-243d-4c41-a166-d3306b9b00e3)
+다음과 같은 옵션으로 컨테이너를 하나 생성해주었다.
+
+```json
+{
+    "code": "function solution(a, b) {while(1) {} a + b}",
+    "timeLimit": 3000,
+    "memoryLimit": 256,
+    "testcase": {
+        "input": "[1, 2]",
+        "output": "3"
+    }
+}
+```
+
+한번, 컨테이너 하나가 무한루프 도는 코드를 처리할 때 CPU 자원을 얼마나 소모하는지 확인하기 위해 무한루프 도는 코드를 보내보았다.
+
+![image](https://github.com/boostcampwm2023/web06-CodeClash/assets/77053595/cba53f07-1d40-45c1-987f-d170e4567a2f)
+
+CPU 한대당 하나의 테스트케이스만 채점해야겠다. ㅋㅋ.
+
+자, 이제 1번 항목과 4번 항목에 대해선 답을 찾았다. 이번에는, `seccomp`를 이용하여 시스템콜을 제한하는 것을 테스트해보자.
+
+이것을 테스트하기 위해, 로컬에 `seccomp` 설정파일을 생성하고 컨테이너에 이것을 먹여서 제출 코드에 시스템콜을 넣어서 테스트해볼 것이다.
+
+```json
+{
+    "code": "const {exec} = require('child_process'); function solution(a, b) { exec('mkdir chanwoo', (err, stdout, stderr) => { if(err) {console.log(err); return; } console.log(stdout); }); return a + b}",
+    "timeLimit": 1000,
+    "memoryLimit": 256,
+    "testcase": {
+        "input": "[1, 2]",
+        "output": "3"
+    }
+}
+```
+우선 위의 코드를 실행하여, 도커 컨테이너 내부에 파일을 생성하라고 할 것이다. 이것을 컨테이너에 보낸 결과,
+
+![image](https://github.com/boostcampwm2023/web06-CodeClash/assets/77053595/7f3a0fcb-941e-43a8-b7a0-b6e29f5ca09f)
+
+`chanwoo` 폴더가 생겨버렸다.. ㅋㅋㅋㅋㅋ 이것을 막기 위해 시스템콜을 제한해야 한다. 커스텀 seccomp 설정 파일을 만들어서 적용시켜보자.
 
 
 
