@@ -46,3 +46,43 @@ NCP상에서 포트 포워딩의 내부 포트는 22번 포트로 접속된다. 
 
 그리고 공인 IP와 포트 포워딩을 동시에 사용하는 경우 공인 IP를 통해 ssh로 접속하는 것은 불가능하다. 22번 포트가 포트 포워딩에 우선적으로 할당되므로 공인 IP에서는 해당 포트를 사용할 수 없다.
 
+# ACG 설정
+
+아까 말했듯 일종의 방화벽을 설정하는 것이라고 생각하면 된다. ACG 카테고리에서 아까 서버를 생성할 때 등록한 ACG를 선택하고 설정 버튼을 누르면 아래와 같은 창이 나온다.
+
+<img width="950" alt="image" src="https://github.com/boostcampwm2023/web06-CodeClash/assets/111179843/6bec4cdb-1777-4fa1-a7ed-df30bf933d04">
+
+기본적으로 22(linux), 3389(window)번 포트는 접근 허용이 되어 있다. 여기에 추가하고 싶은 규칙을 쓰면 된다.
+
+프로토콜을 설정하고 접근 소스가 허용하고 싶은 IP를 설정한다. 그리고 허용 포트를 설정해야 하는데, 80(HTTP), 443(HTTPS)를 설정해줬다.
+
+여기까지 하면 `http://아이피 주소`를 통해 접근이 가능하다. 다음은 도메인 설정에 대해 알아보자.
+
+# DNS 설정
+
+가비아에서 `codeclash.site` 도메인을 발급받았다. NCP의 Global DNS 서비스를 이용해서 도메인을 연결해주자.
+
+네이버의 DNS 서비스를 사용하는 것이므로 가비아의 네임서버 설정에서 네이버의 서버를 등록해줘야 한다.
+
+Global DNS 카테고리에서 등록기관 설정 정보를 클릭하면 아래와 같은 화면이 나온다.
+
+<img width="492" alt="image" src="https://github.com/boostcampwm2023/web06-CodeClash/assets/111179843/8ab55b0c-c165-424c-85ff-563c69c229c0">
+
+이것을 가비아의 네임서버 설정에 등록해준다.
+
+<img width="614" alt="image" src="https://github.com/boostcampwm2023/web06-CodeClash/assets/111179843/7ebbad24-60e3-4de2-84bc-52854cb83bcc">
+
+다시 NCP로 돌아와서 레코드 설정을 해주자. 레코드 추가 버튼을 클릭한 후
+
+<img width="674" alt="image" src="https://github.com/boostcampwm2023/web06-CodeClash/assets/111179843/1c199b63-e0fb-44dc-8b6e-c86f7352c84d">
+
+
+호스트에는 @, 레코드 타입은 A(Ipv4 매칭 태입), 나머지는 기본 설정으로 놔두고 레코드 값에 발급받은 공인 IP를 적어주면 된다.
+
+레코드 타입은 종류가 많아서 따로 정리된 문서를 참고하면 좋을 것 같다. 호스트에 대해서 간단히 설명하면, `https://mail.naver.com`이라는 url에서 `mail`이 호스트이다. `naver.com`이라는 도메인 안의 네트워크에서 특정 지점을 나타내주는 것을 호스트라고 생각할 수 있다. @로 설정하면 모든 호스트에 해당하게 하는 것이다.
+
+---
+
+위 설정까지 모두 마치면 발급받은 도메인을 통해 내 서버에 접속할 수 있다. 👏
+
+
