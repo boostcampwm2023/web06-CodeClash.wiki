@@ -525,3 +525,31 @@ https://github.com/moby/moby/blob/master/profiles/seccomp/default.json
 이것으로 2번도 해결했다고 볼 수 있겠다.
 
 이제, 메모리 사용량을 추적하여 해당 프로세스가 메모리 제한 이상의 메모리를 사용하면, 해당 프로세스를 종료시키고 결과를 반환하는 기능만 만들어주면, 채점 서버는 일단락 될 것이다.
+
+# Nov 27, 2023
+
+이런 코드를 한번 짜봤다.
+
+```js
+const pidusage = require("pidusage");
+
+const memoryTracker = (pid) => {
+  pidusage(pid, (err, stats) => {
+    if(err) console.log(err);
+    else console.log(stats);
+  }
+}
+```
+
+`/proc`에 마운트되어 있는 프로세스의 메모리를 읽어서 출력하는 그런 패키지이다. 0.1초마다 이 함수를 호출해서, 그 결과를 받는 것은 CPU 하나에게 있어서 얼마나 많은 자원을 소모할까? 만약 무시할 정도로 적게 소모한다면, 이것으로 메모리를 추적 & 관리할 수 있을 것이다. 한번 테스트해보자.
+
+```
+CONTAINER ID   NAME         CPU %     MEM USAGE / LIMIT     MEM %     NET I/O       BLOCK I/O       PIDS
+3502e1b57ad6   memtracker   1.88%     38.18MiB / 5.724GiB   0.65%     5.65kB / 0B   401kB / 4.1kB   22
+```
+
+약 1프로 정도밖에 차지하지 않는다. 이정도면 성능상 유의미한 차이를 내진 않을 것이다. 따라서 0.1초마다 memory를 tracking하여, 그 이상 메모리를 먹어버리는 테스트케이스에 대해서는 강제 종료하는 솔루션을 내놓을 수 있게 되었다.
+
+이 코드를 이제 도입하면 된다. 도입은 아주 간단하다. 기존의 코드에 메모리 트래킹 코드를 추가한 것을 아래에 써보겠다. 생각해보니 docker 컨테이너를 생성할 때 리소스제한을 해주지 않았었다. 테스팅한 노트북은 6 core 12 thread cpu를 사용하고 있다. 리소스 제한을 주지 않았을 때는 리소스를 제한없이 사용한다. 따라서 6코어 사용할 때 1퍼센트 이므로, 1코어만 사용할 때는 그보다 더 많은 CPU를 사용할 것이다........
+
+이 방법도 사용하면 안되겠다.
