@@ -104,6 +104,44 @@
     }
     ```
 
+## 채점
+
+### 채점 요청
+- **엔드포인트**: `POST /api/scores/grade?isExample=true|false`
+- **설명**: 사용자가 제출한 소스 코드를 채점합니다. 만약 isExample이 true라면, answer가 함께 제공되고, 그렇지 않으면 제공되지 않습니다. false인 경우에만 submission 기록이 남습니다.
+- **요청 헤더**:
+  - `Authorization`: Bearer {accessToken}
+- **요청 본문**:
+  - `ScoreSubmissionDto` ( `ScoreSubmissionDto` 구조 참조)
+- **응답**:
+  - **상태 코드**: 200 OK
+  - **본문**:
+```json 
+[
+    {
+        "runTime": 60,
+        "memory": 47.04256,
+        "status": "pass",
+        "output": "Oddish",
+        "error": "",
+        "answer": "Oddish"
+    },
+    ... 테스트 케이스의 갯수만큼...
+]
+```
+
+### 데이터 전송 객체 (DTO)
+
+#### ScoreSubmissionDto
+- **구조**:
+  ```json
+  {
+    "code": "사용자 제출 코드",
+    "language": "사용자 코드 언어"
+    "problemId": "채점할 문제 ID"
+  }
+  ```
+
 ## Problems
 
 ### 모든 문제 얻기 또는 특정 문제 얻기
@@ -215,44 +253,6 @@
     'description',
     'timeLimit',
     'memoryLimit',
-  }
-  ```
-
-## 채점
-
-### 채점 요청
-- **엔드포인트**: `POST /api/scores/grade?isExample=true|false`
-- **설명**: 사용자가 제출한 소스 코드를 채점합니다. 만약 isExample이 true라면, answer가 함께 제공되고, 그렇지 않으면 제공되지 않습니다. false인 경우에만 submission 기록이 남습니다.
-- **요청 헤더**:
-  - `Authorization`: Bearer {accessToken}
-- **요청 본문**:
-  - `ScoreSubmissionDto` ( `ScoreSubmissionDto` 구조 참조)
-- **응답**:
-  - **상태 코드**: 200 OK
-  - **본문**:
-```json 
-[
-    {
-        "runTime": 60,
-        "memory": 47.04256,
-        "status": "pass",
-        "output": "Oddish",
-        "error": "",
-        "answer": "Oddish"
-    },
-    ... 테스트 케이스의 갯수만큼...
-]
-```
-
-### 데이터 전송 객체 (DTO)
-
-#### ScoreSubmissionDto
-- **구조**:
-  ```json
-  {
-    "code": "사용자 제출 코드",
-    "language": "사용자 코드 언어"
-    "problemId": "채점할 문제 ID"
   }
   ```
 
