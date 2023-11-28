@@ -47,7 +47,7 @@
     - `refreshToken`: (HttpOnly 쿠키)
 
 #### 액세스 토큰 얻기
-- **엔드포인트**: `get api/auth/token/access`
+- **엔드포인트**: `GET api/auth/token/access`
 - **설명**: 리프레시 토큰을 사용하여 새로운 액세스 토큰을 얻습니다.
 - **요청 파라미터**:
   - 없음
