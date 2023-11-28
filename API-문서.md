@@ -17,6 +17,8 @@
     ```json
     {
       "accessToken": "당신의_액세스_토큰"
+      "userName": "당신의 name",
+      "email": "당신의 email"
     }
     ```
   - **쿠키**:
@@ -37,13 +39,15 @@
     ```json
     {
       "accessToken": "당신의_액세스_토큰"
+      "userName": "당신의 name",
+      "email": "당신의 email"
     }
     ```
   - **쿠키**:
     - `refreshToken`: (HttpOnly 쿠키)
 
 #### 액세스 토큰 얻기
-- **엔드포인트**: `POST api/auth/token/access`
+- **엔드포인트**: `get api/auth/token/access`
 - **설명**: 리프레시 토큰을 사용하여 새로운 액세스 토큰을 얻습니다.
 - **요청 파라미터**:
   - 없음
@@ -217,8 +221,8 @@
 ## 채점
 
 ### 채점 요청
-- **엔드포인트**: `POST /api/scores/grade`
-- **설명**: 사용자가 제출한 소스 코드를 채점합니다.
+- **엔드포인트**: `POST /api/scores/grade?isExample=true|false`
+- **설명**: 사용자가 제출한 소스 코드를 채점합니다. 만약 isExample이 true라면, answer가 함께 제공되고, 그렇지 않으면 제공되지 않습니다. false인 경우에만 submission 기록이 남습니다.
 - **요청 헤더**:
   - `Authorization`: Bearer {accessToken}
 - **요청 본문**:
@@ -226,9 +230,19 @@
 - **응답**:
   - **상태 코드**: 200 OK
   - **본문**:
-    ```json
-    
-    ```
+```json 
+[
+    {
+        "runTime": 60,
+        "memory": 47.04256,
+        "status": "pass",
+        "output": "Oddish",
+        "error": "",
+        "answer": "Oddish"
+    },
+    ... 테스트 케이스의 갯수만큼...
+]
+```
 
 ### 데이터 전송 객체 (DTO)
 
