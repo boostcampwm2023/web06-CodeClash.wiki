@@ -567,5 +567,3 @@ seccomp로 write 권한을 주지 않으면, docker container가 생성이 안�
 user에 대한 권한(open, write, mkdir, kill 등등..)을 제한하고 그 유저로 docker container를 실행하게 했을 때 또 문제가 발생했다. /home/user/.npm 이라는 폴더 내에 cache가 write 되는데, 만약 write 권한이 없으면 에러가 발생하고 도커 컨테이너가 실행되지 않았다. 후.. 정말 쉬운 것이 없다.. `--no-cache` 옵션을 주어도 똑같았다.
 
 이것을 어떻게 해결해야할까???....
-
-아참, 그리고 memtracker 
