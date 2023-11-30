@@ -554,6 +554,10 @@ CONTAINER ID   NAME         CPU %     MEM USAGE / LIMIT     MEM %     NET I/O   
 
 이 방법도 사용하면 안되겠다.
 
+### Nov 29, 2023 내용 추가
+
+내가 지래짐작으로 더 많이 먹을 것이라고 위에 생각했지만, 지금 cpu 한개로 제한을 걸고 사용해서 성능을 확인해보니 약 1퍼센트밖에 먹지 않는다. 일단 노트북 환경이랑 실 채점 서버 환경이랑 다르니, 직접 테스트해본 후 내가 만든 memtracker를 도입해보자.
+
 # Nov 29, 2023
 
 seccomp로 write 권한을 주지 않으면, docker container가 생성이 안돼서 채점 서버가 동작하지 않는 문제가 있따.. 이것을 해결하기 위해 나는 다음의 차선책을 고려하게 되었다.
@@ -563,3 +567,5 @@ seccomp로 write 권한을 주지 않으면, docker container가 생성이 안�
 user에 대한 권한(open, write, mkdir, kill 등등..)을 제한하고 그 유저로 docker container를 실행하게 했을 때 또 문제가 발생했다. /home/user/.npm 이라는 폴더 내에 cache가 write 되는데, 만약 write 권한이 없으면 에러가 발생하고 도커 컨테이너가 실행되지 않았다. 후.. 정말 쉬운 것이 없다.. `--no-cache` 옵션을 주어도 똑같았다.
 
 이것을 어떻게 해결해야할까???....
+
+아참, 그리고 memtracker 
