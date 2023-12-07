@@ -585,3 +585,141 @@ ssh를 이용하여 api server 내부에서 scoring server로 터널링한다. �
 채점 인스턴스 내부에 노드 모듈을 다 깐 다음, `-v .../node_modules:/app/node_modules`로 컨테이너 내부로 마운팅했다. 그리고 실행하게 했더니 정상적으로 동작한다!
 
 하,, 보안 관련하여 이제 무적이라고 생각한다. 내 채점서버 컨테이너 터트리는 사람께 상품을 걸겠다! 아무나 한번 터트릴 수 있다면 터트려주세요! ㅋㅋㅋㅋㅋ
+
+# Dec 07, 2023
+
+이제 채점 서버의 최종 형태는 다음과 같다.
+
+```ts
+const express = require("express");
+const { spawn } = require("child_process");
+const queue = require("express-queue");
+
+const app = express();
+
+app.use(express.json());
+app.use(queue({ activeLimit: 1, queuedLimit: -1 }));
+
+app.post("/v2/scoring", (req, res) => {
+  const { code, testcase, timeLimit, memoryLimit, isExample } = req.body;
+  let userCode = code;
+  let output = "";
+  let error = "";
+  let childMessages = [];
+
+  const input = testcase.input;
+
+  userCode += "\nprocess.send(solution(" + input.slice(1, input.length - 1) + "))";
+  userCode += "\nprocess.send(process.memoryUsage());";
+
+  const startTime = Date.now();
+  const child = spawn("node", ["-e", userCode], {
+    stdio: ["pipe", "pipe", "pipe", "ipc"],
+  });
+  const memTracker = spawn("node", ["memoryTracker.js"], {
+    stdio: ["pipe", "pipe", "pipe", "ipc"],
+  });
+
+  const timer = setTimeout(() => {
+    child.kill();
+    memTracker.kill();
+
+    timer.isTriggered = true;
+    res.send({
+      runTime: timeLimit,
+      memory: 0,
+      status: "fail",
+      output: "",
+      error: "Time Limit Exceeded",
+      answer: isExample ? testcase.output : "",
+      testcase: isExample ? testcase : "",
+    });
+
+    return;
+  }, timeLimit);
+
+  memTracker.send(child.pid);
+
+  memTracker.on("message", (stats) => {
+    let memoryUsage = stats.memory / 1000000;
+
+    if (memoryUsage > memoryLimit) {
+      child.kill();
+      memTracker.kill();
+
+      if (!timer.isTriggered) {
+        res.send({
+          runTime: 0,
+          memory: memoryUsage,
+          status: "fail",
+          output: "",
+          error: "Memory Limit Exceeded",
+          answer: isExample ? testcase.output : "",
+          testcase: isExample ? testcase : "",
+        });
+
+        return;
+      }
+    }
+  });
+
+  child.stdout.on("data", (data) => {
+    output += data.toString();
+  });
+  child.stderr.on("data", (data) => {
+    error += data.toString();
+  });
+  child.on("message", (data) => {
+    childMessages.push(data);
+  });
+  child.on("exit", (code, signal) => {
+    const endTime = Date.now();
+    const runTime = endTime - startTime;
+
+    let memoryUsage = 0;
+    let status = "fail";
+
+    if (childMessages.length == 2) {
+      memoryUsage = childMessages[1].rss / 1000000;
+      if (!childMessages[0]) {
+        status = "fail";
+        error += "Error: return value is undefined";
+      } else {
+        status = childMessages[0].toString().trim() == testcase.output ? "pass" : "fail";
+      }
+    } else {
+      memoryUsage = 0;
+      status = "fail";
+    }
+
+    if (memoryUsage > memoryLimit) {
+      error = "Memory Limit Exceeded";
+    }
+
+    if (!timer.isTriggered) {
+      clearTimeout(timer);
+      memTracker.kill();
+
+      res.send({
+        runTime,
+        memory: memoryUsage,
+        status: status,
+        output: output,
+        error,
+        answer: isExample ? testcase.output : "",
+        testcase: isExample ? testcase : "",
+      });
+
+      return;
+    }
+  });
+});
+
+app.listen(3000, () => {
+  console.log("Server is listening on port 3000");
+});
+```
+
+추가된 부분은 `memory tracker` 부분인데, 여기서 0.01초마다 실행하는 프로세스의 메모리 사용량을 추적하여, 그것보다 넘으면 종료시키고 메모리 사용량을 넘었다는 응답을 보내주게 된다.
+
+이제, 런타임에서도 메모리 사용량을 실시간으로 추적하여 채점을 종료시킬 수 있게 되었다. cpu는 5퍼센트 이내로 먹으므로 채점을 하는 시간에는 큰 영향을 주지 않는다. 이것으로 보안, 메모리 트래킹 등 우리가 원했던 채점 서버의 기능을 모두 갖추게 되었다. 언어 확장은 굉장히 쉬우므로 확장에도 용이하다. ㅎㅎㅎㅎㅎㅎㅎ
