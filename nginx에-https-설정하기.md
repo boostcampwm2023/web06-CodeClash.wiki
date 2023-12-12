@@ -16,7 +16,7 @@ sudo service nginx start
 
 <img width="541" alt="1" src="https://github.com/boostcampwm2023/web06-CodeClash/assets/111179843/c43fc2cd-f271-4e1b-a871-9af2a990c0ac">
 
-certbot을 설치한 뒤 `sudo certbot —nginx` 를 입력하고 이메일, 도메인 이름 등을 안내대로 입력해준다.
+certbot을 설치한 뒤 `sudo certbot —nginx` 를 입력하고 이메일, 도메인 이름 등을 안내대로 입력해준다.<br><br>
 
 <img width="726" alt="2" src="https://github.com/boostcampwm2023/web06-CodeClash/assets/111179843/56facf26-b074-4f9f-9cc3-7f6468fee23c">
 
@@ -35,6 +35,8 @@ server {
 ```
 
 80 포트로 들어오는 http 요청을 443 포트로 리다이렉트 시켜주는 부분이다.
+
+<br>
 
 ```bash
 server {
@@ -71,7 +73,7 @@ server {
 }
 ```
 
-443 포트로 들어오는 요청을 처리하는 부분이다. `location` 윗 부분은 ssl 인증서에 관한 내용인데 기본적으로 설정되어 있고, 아래 부분을 살펴보자.
+443 포트로 들어오는 요청을 처리하는 부분이다. `location` 윗 부분은 ssl 인증서에 관한 내용인데 기본적으로 설정되어 있고, 아래 부분을 살펴보자.<br><br>
 
 ```bash
 location / {
@@ -81,7 +83,7 @@ location / {
     }
 ```
 
-루트 경로(/)로 들어오는 요청에 대한 처리 부분이다. `root` 에서 파일을 찾을 경로를 설정해준다. `index` 에선 기본으로 응답할 파일 이름을 설정해준다. `try_files` 는 요청한 디렉토리, 파일의 존재 여부를 확인하고 존재하지 않으면 `index.html` 을 응답한다.
+루트 경로(/)로 들어오는 요청에 대한 처리 부분이다. `root` 에서 파일을 찾을 경로를 설정해준다. `index` 에선 기본으로 응답할 파일 이름을 설정해준다. `try_files` 는 요청한 디렉토리, 파일의 존재 여부를 확인하고 존재하지 않으면 `index.html` 을 응답한다.<br><br>
 
 ```bash
 location /api {
