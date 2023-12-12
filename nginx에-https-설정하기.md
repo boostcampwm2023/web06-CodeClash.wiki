@@ -14,11 +14,11 @@ sudo service nginx start
 
 그 다음은 snapd를 이용해서 ssl 인증서 발급, 갱신을 해주는 certbot을 설치했다. 
 
-<img width="541" alt="1" src="https://github.com/boostcampwm2023/web06-CodeClash/assets/111179843/c43fc2cd-f271-4e1b-a871-9af2a990c0ac">
+<img width="541" alt="1" src="https://github.com/boostcampwm2023/web06-CodeClash/assets/111179843/805746cf-fcb4-477c-82ac-fd6c9322d7f6">
 
 certbot을 설치한 뒤 `sudo certbot —nginx` 를 입력하고 이메일, 도메인 이름 등을 안내대로 입력해준다.<br><br>
 
-<img width="726" alt="2" src="https://github.com/boostcampwm2023/web06-CodeClash/assets/111179843/56facf26-b074-4f9f-9cc3-7f6468fee23c">
+<img width="726" alt="2" src="https://github.com/boostcampwm2023/web06-CodeClash/assets/111179843/7d1f0542-e5c9-4d90-8935-e400a4bd0d8d">
 
 nginx와 연동해서 자동으로 설정까지 해준다. 마지막으로 nginx 설정 파일을 조금만 수정해주면 완료된다.
 
