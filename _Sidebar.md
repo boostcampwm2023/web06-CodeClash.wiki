@@ -39,6 +39,5 @@
 - [Nginx를 통한 HTTPS, 리버스 프록싱](https://github.com/boostcampwm2023/web06-CodeClash/wiki/nginx%EC%97%90-https-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)
 
 ## 트러블 슈팅
--[[FE] 이동하가 자요](www.naver.com)
-
--[[FE] 이동하가 놀아요](www.naver.com)
+- [[FE] 이동하가 자요](www.naver.com)
+- [[FE] 이동하가 놀아요](www.naver.com)
