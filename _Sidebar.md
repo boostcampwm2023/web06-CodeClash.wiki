@@ -35,3 +35,4 @@
 - [Docker 환경변수 읽기 권한 문제](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%ED%99%98%EA%B2%BD-%EB%B3%80%EC%88%98-%ED%8C%8C%EC%9D%BC%EC%9D%84-%EB%8F%84%EC%BB%A4%EA%B0%80-%EC%9D%BD%EC%A7%80-%EB%AA%BB%ED%95%98%EB%8A%94-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85-%EA%B8%B0%EB%A1%9D)
 - [NCP 서버 설정](https://github.com/boostcampwm2023/web06-CodeClash/wiki/NCP-%EC%84%9C%EB%B2%84-%EC%84%A4%EC%A0%95)
 <br>
+- [nginx를 통한 https, 리버스 프록싱](https://github.com/boostcampwm2023/web06-CodeClash/wiki/nginx%EC%97%90-https-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)
