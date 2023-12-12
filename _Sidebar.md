@@ -27,7 +27,7 @@
 - [자동으로 새로운 컨텐츠로 스크롤하기](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%EC%9E%90%EB%8F%99%EC%9C%BC%EB%A1%9C-%EC%83%88%EB%A1%9C%EC%9A%B4-%EC%BB%A8%ED%85%90%EC%B8%A0%EB%A1%9C-%EC%8A%A4%ED%81%AC%EB%A1%A4%ED%95%98%EA%B8%B0)
 - [List 나열 시, key 값은 어떻게 주는 것이 좋을까?](https://github.com/boostcampwm2023/web06-CodeClash/wiki/List-%EB%82%98%EC%97%B4-%EC%8B%9C,-key-%EA%B0%92%EC%9D%80-%EC%96%B4%EB%96%BB%EA%B2%8C-%EC%A3%BC%EB%8A%94-%EA%B2%83%EC%9D%B4-%EC%A2%8B%EC%9D%84%EA%B9%8C%3F)
 - [아이템 처리는 어떻게 해야 할까?](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%EC%95%84%EC%9D%B4%ED%85%9C%EC%9D%84-%EA%B4%80%EB%A6%AC%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95%EC%97%90-%EA%B4%80%ED%95%98%EC%97%AC(%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0%EC%A4%91)) 
--[소켓 이벤트 관리](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%EC%86%8C%EC%BC%93-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EA%B4%80%EB%A6%AC)
+- [소켓 이벤트 관리](https://github.com/boostcampwm2023/web06-CodeClash/wiki/%EC%86%8C%EC%BC%93-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EA%B4%80%EB%A6%AC)
 
 ## BE 문서
 - [CI/CD](https://github.com/boostcampwm2023/web06-CodeClash/wiki/CI-CD-%EB%AC%B8%EC%84%9C)
