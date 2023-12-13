@@ -24,15 +24,32 @@ HTTP의 특징 중 하나는 비연결성(Connectionless)인데, 클라이언트
 
 2번만 봤을 때 양방향 통신을 위한 방법은 WebSocket을 제외하고도 여러 개가 있다. <br><br>
 
-> Polling
+> polling
 
 ![image](https://github.com/boostcampwm2023/web06-CodeClash/assets/111179843/b1c40508-64e2-4e1b-bffc-fc4faa7f0c1c)
 
-[출처](https://kys9261.github.io/2021/11/08/programming/playground/polling-and-long-polling-sample/)
+[이미지 출처](https://kys9261.github.io/2021/11/08/programming/playground/polling-and-long-polling-sample/)
 
 
-클라이언트가 서버에 주기적으로 요청을 보내서 내용을 전달받는 방식이다.
+클라이언트가 서버에 주기적으로 요청을 보내서 내용을 전달받는 방식이다. 계속해서 요청을 날리기 때문에 연결을 계속 맺고 끊어야 하고, HTTP 헤더가 무겁기도 하기 때문에 서버의 부담이 급증한다. 
+
+또한 실시간처럼 보이게 하려면 주기를 줄여야 하는데 그러면 마찬가지로 서버에 부하가 걸리고, 주기를 늘리면 빠르게 정보를 갱신하는 게 힘들다. 무엇보다도 완전한 실시간은 아니기 때문에 프로젝트에서는 적합하지 않은 방법이라고 생각해서 제외했다.<br><br>
 
 
+> long-polling
 
-작성중...
+![image](https://github.com/boostcampwm2023/web06-CodeClash/assets/111179843/1afec3c5-d068-4e13-bf69-b1335041c837)
+
+[이미지 출처](https://kys9261.github.io/2021/11/08/programming/playground/polling-and-long-polling-sample/)
+
+polling과 비슷하게 클라이언트가 서버로 계속해서 요청을 보내지만, 서버에서 응답이 가능할 때까지 기다리다가 가능해지면 클라이언트에게 응답하고 연결을 종료한다. 그 다음 클라이언트는 바로 다음 요청을 보내서 서버의 다음 응답을 기다린다. 응답을 보류하고 있는 방식이라 hang get이라고도 불린다.
+
+polling보다는 분명히 개선된 방식이다. 그러나 이 방식도 근본적으로 실시간이라고 볼 수는 없다. 게다가 동시 접속 유저가 많은 서비스 특성상 여러 유저에게 이벤트가 발생하면 동시에 서버에 요청을 할 것이고, 부하가 걸리는 문제는 해결되지 않을 것이라고 생각했다. 따라서 이 방식도 제외했다.
+
+--- 
+
+> 결론
+
+대안들이 존재하고 실제로 저 방법들을 사용해도 구현이 완전히 불가능한 것은 아니라고 생각했다. 그러나 더 어울리는 방법이 있는데 굳이 다른 방법들을 사용할 필요는 없다고 느꼈다.
+
+WebSocket을 사용함으로써 실시간성을 보장받을 수 있고, 이벤트 방식의 구현을 통해 원할 때 서버에서 클라이언트로 데이터를 전송하는 것도 가능하다. 앞서 언급한 두 가지 조건이 WebSocket을 사용하는 충분한 이유가 된다고 생각한다.
