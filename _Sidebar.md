@@ -42,7 +42,3 @@
 - [NCP 서버 설정](https://github.com/boostcampwm2023/web06-CodeClash/wiki/NCP-%EC%84%9C%EB%B2%84-%EC%84%A4%EC%A0%95)
 - [HTTPS란](https://github.com/boostcampwm2023/web06-CodeClash/wiki/HTTPS%EC%97%90-%EB%8C%80%ED%95%98%EC%97%AC)
 - [Nginx를 통한 HTTPS, 리버스 프록싱](https://github.com/boostcampwm2023/web06-CodeClash/wiki/nginx%EC%97%90-https-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)
-
-## 트러블 슈팅
-- [[FE] 이동하가 자요](www.naver.com)
-- [[BE] 이동하가 놀아요](www.naver.com)
